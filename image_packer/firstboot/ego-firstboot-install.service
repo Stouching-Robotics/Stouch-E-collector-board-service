@@ -1,0 +1,13 @@
+[Unit]
+Description=Install Ego source package on first boot
+Requires=initd-seq.service
+After=initd-seq.service rockchip.service dbus.service bluetooth.service
+ConditionPathIsMountPoint=/userdata
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/ego-firstboot-install.py
+TimeoutStartSec=30min
+Restart=no
+StandardOutput=journal
+StandardError=journal

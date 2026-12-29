@@ -1,0 +1,15 @@
+[Unit]
+Description=Event-driven recording-safe RV1126B SeekWave/BlueZ HCI watchdog
+After=bluetooth.service rv1126-bt-gatt.service rv_board_recorder.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/bt-hci-watchdog.py
+Restart=always
+RestartSec=5
+Nice=19
+IOSchedulingClass=idle
+MemoryMax=32M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+6a20658ec7d96a70e14b1196eff00b7cdd8831ac3b99868e16b8ba8b24090847  av-17.1.0-cp311-abi3-manylinux_2_28_aarch64.whl
+3cb08e03039f6e477c276252540416b287d4e3de63a86732780ff93a2f6e73ef  bleak-3.1.0-py3-none-any.whl
+29c5a87a100a43f1dddab29e46a5adfdc871d42f4d421f13ae5c7a0ec23e7a6b  bless-0.3.0-py3-none-any.whl
+f0c3d3f153fbcdaae27409afe7ac42654ed768c8de2da35aa929ba4143935455  dbus_fast-5.2.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl
+58948f9aff9db08316734c0be2a120f6dc502124d9642f55e90ac82ffb16a18b  dbus_next-0.2.3-py3-none-any.whl
+6f527d8fdb0286fd2fd97a2a96c6be17ba4232da346931d967a0630050dfd298  numpy-2.2.4-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+13b4aa0aaad055020a11bec8a1c2a70a2b2d080e12d89b962266029fff0a16ba  pip-25.1-py3-none-any.whl
+6ebfb5171bb5f4a52319344ebbbecc731af3f021e49318c74f33d520d31ae0c4  pyarrow-19.0.1-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+f17972ab62f66cc6b53e72e5f57c1fc37a6700660e6a0be2668ed919392bb36f  pyserial-3.5-py2.py3-none-any.whl
+86c927b06160df1341a97abc1c3d4985d98197b0002be1d644b6dbf24d246e33  PyYAML-6.0.4-cp313-cp313-manylinux_2_17_aarch64.whl

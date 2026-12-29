@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Ego installer as soon as boot prerequisites are ready
+
+[Timer]
+OnBootSec=0
+AccuracySec=1ms
+Unit=ego-firstboot-install.service
+
+[Install]
+WantedBy=timers.target

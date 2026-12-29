@@ -1,0 +1,15 @@
+[Unit]
+Description=Event-driven recording-safe RV1126B USB ADB UDC watchdog
+After=usbdevice.service rv_board_recorder.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/adb-usb-watchdog.py
+Restart=always
+RestartSec=5
+Nice=19
+IOSchedulingClass=idle
+MemoryMax=32M
+
+[Install]
+WantedBy=multi-user.target
