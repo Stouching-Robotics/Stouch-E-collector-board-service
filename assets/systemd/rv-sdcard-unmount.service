@@ -1,0 +1,6 @@
+[Unit]
+Description=H618 Cleanly Detach Removed SD Card Mount
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/rv-sdcard-hotplug.sh cleanup

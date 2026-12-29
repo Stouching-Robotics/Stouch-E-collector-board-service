@@ -1,0 +1,16 @@
+[Unit]
+Description=H618 USB Gadget ADB Service
+After=local-fs.target sys-kernel-config.mount
+Conflicts=usbdevice.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/h618-usb-adb.sh run
+ExecStop=/usr/local/sbin/h618-usb-adb.sh stop
+ExecStopPost=/usr/local/sbin/h618-usb-adb.sh stop
+Restart=on-failure
+RestartSec=2
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target

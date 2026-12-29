@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.venv/
+dist/
+dist_image/
+build/
+*.run
+*.tar.gz
+*.img
+*.zip
+*.sha256
+# Offline ARM64 binary wheels (~90 MB) are kept out of Git history;
+# see assets/wheelhouse/WHEELHOUSE_MANIFEST.txt for exact filenames & SHA-256.
+assets/wheelhouse/*.whl
+.idea/
+.vscode/
+.DS_Store

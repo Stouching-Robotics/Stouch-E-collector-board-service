@@ -1,0 +1,5 @@
+# Auto-mount and cleanly detach external SD card (/dev/mmcblk1*) in the root
+# mount namespace via systemd (bypassing systemd-udevd PrivateMounts=yes).
+ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="mmcblk1p[0-9]*", ENV{ID_FS_USAGE}=="filesystem", TAG+="systemd", ENV{SYSTEMD_WANTS}+="rv-sdcard-hotplug@%k.service"
+ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="mmcblk1", ENV{DEVTYPE}=="disk", ENV{ID_FS_USAGE}=="filesystem", TAG+="systemd", ENV{SYSTEMD_WANTS}+="rv-sdcard-hotplug@%k.service"
+ACTION=="remove", SUBSYSTEM=="block", KERNEL=="mmcblk1*", RUN+="/usr/bin/systemctl --no-block start rv-sdcard-unmount.service"

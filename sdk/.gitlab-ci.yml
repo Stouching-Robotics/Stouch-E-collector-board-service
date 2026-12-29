@@ -1,0 +1,70 @@
+stages:
+  - hygiene
+  - test
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "dev"
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "H618"
+    - if: $CI_COMMIT_TAG
+
+l0_hygiene:
+  stage: hygiene
+  script:
+    - |
+      python3 - <<'PY'
+      import os
+      import re
+      import subprocess
+      import sys
+
+      SECRET_RE = re.compile(r'(^|/)(\.env(\.[^/]*)?|id_rsa|id_ed25519|id_ecdsa)$|\.(pem|key|p12|pfx)$', re.I)
+      BINARY_RE = re.compile(r'\.(hex|bin|elf|exe|msi|dmg|apk|ipa|pt|pth|onnx|ckpt|safetensors)$', re.I)
+      MAX_BYTES = 10 * 1024 * 1024
+
+      files = subprocess.check_output(['git', 'ls-files', '-z']).decode('utf-8', 'replace').split('\0')
+      errors = []
+      for rel in [f for f in files if f]:
+          if SECRET_RE.search(rel):
+              errors.append(f'[CI-011] Disallowed secret file tracked: {rel}')
+          if rel.startswith('vendor/'):
+              continue
+          if BINARY_RE.search(rel):
+              errors.append(f'[CI-002] Disallowed binary artifact tracked: {rel}')
+          if os.path.isfile(rel) and os.path.getsize(rel) >= MAX_BYTES:
+              errors.append(f'[CI-001] Tracked file >= 10MB: {rel}')
+
+      for doc in ('README.md', 'REPO_LAYOUT.md', 'AGENTS.md', 'CHANGELOG.md'):
+          if not os.path.isfile(doc):
+              print(f'[CI-015 WARN] Missing root doc: {doc}')
+
+      if errors:
+          print('\n'.join(errors), file=sys.stderr)
+          sys.exit(1)
+      print(f'[L0 OK] Checked {len([f for f in files if f])} tracked files.')
+      PY
+
+l1_compile_and_test:
+  stage: test
+  script:
+    - python3 -m compileall -q collector tests
+    - python3 -m unittest tests/test_lower_hull.py -v
+    - |
+      if python3 -m pytest --version >/dev/null 2>&1; then
+        python3 -m pytest -q
+      else
+        echo '[L1 INFO] pytest not installed; core compileall + unittest passed.'
+      fi
+
+l1_lint:
+  stage: test
+  allow_failure: true
+  script:
+    - |
+      if command -v ruff >/dev/null 2>&1; then
+        ruff check .
+      else
+        echo '[L1 INFO] ruff not installed; skipping legacy lint check.'
+      fi

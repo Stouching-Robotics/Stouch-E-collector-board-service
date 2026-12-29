@@ -1,0 +1,17 @@
+[Unit]
+Description=KickPi K2B Recording Temperature Curve Monitor
+After=rv_board_recorder.service
+Wants=rv_board_recorder.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -u /usr/local/bin/k2b_temp_monitor.py
+Restart=always
+RestartSec=3
+User=root
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=k2b_temp_monitor
+
+[Install]
+WantedBy=multi-user.target

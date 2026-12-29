@@ -1,0 +1,23 @@
+[Unit]
+Description=Persistent Collector BLE control and device status (H618)
+After=bluetooth.service rv_board_recorder.service
+Requires=bluetooth.service
+Wants=rv_board_recorder.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/rv_capture_ble
+# Ensure any previous D-Bus GATT/advertisement registration is fully gone before starting.
+ExecStartPre=/bin/sh -c 'pkill -f "[b]t_gatt_server.py" || true; sleep 1'
+ExecStart=/usr/bin/python3 -u /opt/collector_board_service/bluetooth/bt_gatt_server.py --interval 1 --wait-bluez 60
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+User=root
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=rv1126-bt-gatt
+
+[Install]
+WantedBy=multi-user.target

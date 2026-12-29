@@ -1,0 +1,12 @@
+39e3809566ff85354557ec2398b55e096c8364bacac9405a7a1fa429e77fe76c  async_timeout-5.0.1-py3-none-any.whl
+6cbac833092e66b6b0ac4d81ab077970b8ca874951e9c3974d41d922aaa653ed  av-16.1.0-cp310-cp310-manylinux_2_28_aarch64.whl
+49f93f24ce96610529842da2d9856e7f46597e25966c0f1cfc737f0191566de6  bleak-3.0.1-py3-none-any.whl
+29c5a87a100a43f1dddab29e46a5adfdc871d42f4d421f13ae5c7a0ec23e7a6b  bless-0.3.0-py3-none-any.whl
+12a0896821dd8b03f960d1bfabd1fa7f4af580f45ec070c1fe90ad9d093f7e56  dbus_fast-3.1.2-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl
+58948f9aff9db08316734c0be2a120f6dc502124d9642f55e90ac82ffb16a18b  dbus_next-0.2.3-py3-none-any.whl
+7716e4a9b7af82c06a2543c53ca476fa0b57e4d760481273e09da04b74ee6ee2  numpy-2.2.4-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+13b4aa0aaad055020a11bec8a1c2a70a2b2d080e12d89b962266029fff0a16ba  pip-25.1-py3-none-any.whl
+65cf9feebab489b19cdfcfe4aa82f62147218558d8d3f0fc1e9dea0ab8e7905a  pyarrow-19.0.1-cp310-cp310-manylinux_2_28_aarch64.whl
+c4451db6ba391ca6ca299fb3ec7bae67a5c55dde170964c7a14ceefec02f2cf0  pyserial-3.5-py2.py3-none-any.whl
+b30236e45cf30d2b8e7b3e85881719e98507abed1011bf463a8fa23e9c3e98a8  pyyaml-6.0.3-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl
+f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548  typing_extensions-4.15.0-py3-none-any.whl
