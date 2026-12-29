@@ -1,0 +1,10 @@
+[Unit]
+Description=H618 SD Card Hotplug Mount (%i)
+BindsTo=dev-%i.device
+After=dev-%i.device local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/rv-sdcard-hotplug.sh add %i
+ExecStop=/usr/local/sbin/rv-sdcard-hotplug.sh remove %i

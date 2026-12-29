@@ -1,0 +1,32 @@
+[Unit]
+Description=Unified Collector SDK Board Recorder Service (Allwinner H618)
+After=local-fs.target stouch-firstboot.service
+Wants=stouch-firstboot.service
+StartLimitIntervalSec=60
+StartLimitBurst=12
+
+[Service]
+Type=simple
+Environment=COLLECTOR_SDK_ROOT=/opt/collector_sdk
+Environment=PYTHONUNBUFFERED=1
+Environment=COLLECTOR_BUTTON_GPIO=PH3
+Environment=COLLECTOR_BUTTON_ACTIVE_LOW=0
+Environment=COLLECTOR_RYG_RED_GPIO=PH9
+Environment=COLLECTOR_RYG_GREEN_GPIO=PH8
+Environment=COLLECTOR_RYG_BLUE_GPIO=PH7
+Environment=COLLECTOR_RYG_ACTIVE_LOW=1
+ExecStartPre=-/opt/collector_board_service/drivers/load_cedar_heap.sh
+ExecStart=/usr/bin/python3 -u /opt/collector_board_service/board_recorder.py
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=40
+KillMode=mixed
+User=root
+Nice=-5
+OOMScoreAdjust=-500
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=rv_board_recorder
+
+[Install]
+WantedBy=multi-user.target

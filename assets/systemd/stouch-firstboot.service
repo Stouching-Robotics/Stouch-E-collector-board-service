@@ -1,0 +1,14 @@
+[Unit]
+Description=STOUCH-H618 First Boot and Device Identity Init
+DefaultDependencies=no
+ConditionPathExists=!/var/lib/stouch-firstboot.done
+After=local-fs.target
+Before=rv_board_recorder.service rv1126-bt-gatt.service rc-local.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/stouch-firstboot.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

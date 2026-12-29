@@ -1,0 +1,77 @@
+#!/bin/sh
+# PID 1 in the vendor initramfs. The installed root is only mounted to
+# consume the one-shot request, then unmounted before the update listener.
+set -eu
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+B=/usr/bin/busybox
+hold() {
+    echo "H618 USB rescue: $*" >&2
+    while :; do "$B" sleep 10; done
+}
+"$B" mkdir -p /proc /sys /dev /run /root /mnt/h618-root
+"$B" mount -t proc proc /proc
+"$B" mount -t sysfs sysfs /sys
+"$B" mount -t devtmpfs devtmpfs /dev
+"$B" mount -t tmpfs tmpfs /run
+disk=
+for attempt in $("$B" seq 1 30); do
+    for node in /sys/block/mmcblk*; do
+        [ -r "$node/device/type" ] || continue
+        [ "$("$B" cat "$node/device/type")" = MMC ] || continue
+        name=${node##*/}
+        [ -b "/dev/${name}p1" ] || continue
+        [ -z "$disk" ] || hold 'multiple eMMC candidates'
+        disk="/dev/$name"
+    done
+    [ -z "$disk" ] || break
+    "$B" sleep 1
+done
+[ -n "$disk" ] || hold 'eMMC missing'
+"$B" mount -t ext4 -o rw,nosuid,nodev "${disk}p1" /mnt/h618-root || hold 'cannot consume boot request'
+request=/mnt/h618-root/boot/h618-usb-flash.request
+if [ -s "$request" ]; then
+    "$B" cp "$request" /run/h618-usb-flash.json
+    "$B" rm "$request"
+    "$B" sync
+fi
+"$B" umount /mnt/h618-root || hold 'eMMC is still mounted'
+
+"$B" mkdir -p /dev/pts
+"$B" mount -t devpts devpts /dev/pts || hold 'devpts unavailable'
+"$B" ip link set lo up || hold 'loopback unavailable'
+"$B" mount -t configfs configfs /sys/kernel/config || hold 'ConfigFS unavailable'
+udc=
+for node in /sys/class/udc/*; do
+    if [ -e "$node" ]; then udc=${node##*/}; break; fi
+done
+[ -n "$udc" ] || hold 'USB device controller missing'
+chip=$("$B" awk -F: '/sunxi_chipid/{gsub(/[ \t\r]/,"",$2); print $2; exit}' /sys/class/sunxi_info/sys_info)
+suffix=$(printf '%s\n' "$chip" | "$B" sed 's/.*\(......\)$/\1/')
+[ "${#suffix}" -eq 6 ] || hold 'chip ID missing'
+serial="h618-$suffix"
+g=/sys/kernel/config/usb_gadget/h618
+"$B" mkdir -p "$g" "$g/strings/0x409" "$g/configs/c.1/strings/0x409" "$g/functions/ffs.adb"
+printf '0x18d1\n' > "$g/idVendor"
+printf '0xd002\n' > "$g/idProduct"
+printf '%s\n' "$serial" > "$g/strings/0x409/serialnumber"
+printf 'Stouch\n' > "$g/strings/0x409/manufacturer"
+printf 'H618 USB RAM Rescue\n' > "$g/strings/0x409/product"
+printf 'adb\n' > "$g/configs/c.1/strings/0x409/configuration"
+"$B" ln -s "$g/functions/ffs.adb" "$g/configs/c.1/ffs.adb"
+"$B" mkdir -p /dev/usb-ffs/adb
+"$B" mount -t functionfs adb /dev/usb-ffs/adb || hold 'FunctionFS unavailable'
+/usr/bin/adbd &
+daemon=$!
+ready=
+for attempt in $("$B" seq 1 50); do
+    kill -0 "$daemon" 2>/dev/null || hold 'adbd exited'
+    if [ -e /dev/usb-ffs/adb/ep1 ] && [ -e /dev/usb-ffs/adb/ep2 ]; then
+        ready=1
+        break
+    fi
+    "$B" sleep 0.1
+done
+[ -n "$ready" ] || hold 'ADB endpoints did not appear'
+printf '%s\n' "$udc" > "$g/UDC"
+wait "$daemon" || true
+hold 'adbd exited'

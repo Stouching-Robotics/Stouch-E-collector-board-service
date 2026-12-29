@@ -1,0 +1,23 @@
+/dts-v1/;
+/plugin/;
+
+/*
+ * Disable unused SPI1 (PH6-PH9) and UART5 (PH2-PH3) on Stouch-H618 (Allwinner H618)
+ * so PH9 (Red), PH8 (Green), PH7 (Blue) are released as 3.3V GPIOs for the
+ * external common-anode 3-color status lamp.
+ */
+/ {
+	fragment@0 {
+		target = <&spi1>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+
+	fragment@1 {
+		target = <&uart5>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+};
